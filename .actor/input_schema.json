@@ -1,0 +1,82 @@
+{
+  "title": "WordPress.org Plugin M&A Intelligence Input",
+  "description": "Query the official WordPress.org Plugins API by keyword, tag, or browse mode, and filter for high-install or under-maintained acquisition targets before Pay-Per-Event charging.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "search": {
+      "title": "Search Keyword (Optional)",
+      "type": "string",
+      "description": "Search query across WordPress.org plugins (e.g., 'woocommerce', 'seo', 'booking'). Note: WordPress API ignores tag/author when search is set.",
+      "editor": "textfield",
+      "prefill": "woocommerce"
+    },
+    "tag": {
+      "title": "Plugin Tag (Optional)",
+      "type": "string",
+      "description": "Filter by WordPress.org tag (used only when Search Keyword is empty).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "browse": {
+      "title": "Browse Sort Mode",
+      "type": "string",
+      "description": "Fallback sort order when Search Keyword and Tag are empty.",
+      "editor": "select",
+      "enum": [
+        "popular",
+        "updated",
+        "new",
+        "top-rated"
+      ],
+      "default": "popular"
+    },
+    "minActiveInstalls": {
+      "title": "Minimum Active Installs",
+      "type": "integer",
+      "description": "Only return plugins with at least this many active installs (e.g., 5000 for M&A targets).",
+      "default": 1000,
+      "prefill": 1000,
+      "minimum": 0
+    },
+    "minDaysSinceUpdate": {
+      "title": "Minimum Days Since Last Update",
+      "type": "integer",
+      "description": "Only return plugins not updated for at least N days (e.g., 180 or 365 to find neglected/abandoned plugins; 0 = all).",
+      "default": 0,
+      "prefill": 0,
+      "minimum": 0
+    },
+    "minMaScore": {
+      "title": "Minimum M&A Opportunity Score (0-100)",
+      "type": "integer",
+      "description": "Pre-charge threshold on the computed M&A opportunity score (combines active installs, staleness, and unresolved support backlog).",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 100
+    },
+    "onlyNewPlugins": {
+      "title": "Delta Mode (Only New Slugs)",
+      "type": "boolean",
+      "description": "If true, persists seen plugin slugs in stateStoreName and outputs only newly discovered plugins.",
+      "default": false
+    },
+    "stateStoreName": {
+      "title": "Delta State Key-Value Store Name",
+      "type": "string",
+      "description": "Named Apify Key-Value Store used when onlyNewPlugins is enabled.",
+      "editor": "textfield",
+      "default": "wp-plugin-ma-state"
+    },
+    "maxItems": {
+      "title": "Maximum Plugins to Output",
+      "type": "integer",
+      "description": "Hard cap on output records to control Pay-Per-Event spend.",
+      "default": 25,
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 2000
+    }
+  },
+  "required": []
+}

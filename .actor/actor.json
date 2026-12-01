@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "wp-plugin-ma-intel",
+  "title": "WordPress.org Plugin M&A & Agency Intelligence API (Abandoned-Plugin Scorer)",
+  "description": "Discover high-install, under-maintained WordPress.org plugins for M&A acquisition or agency outreach using the official WordPress.org REST API. Computes M&A opportunity score (0-100), support resolution rate, and developer domain before charging. HTTP-only, zero proxies, MCP-ready.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 256,
+  "usesStandbyMode": false,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

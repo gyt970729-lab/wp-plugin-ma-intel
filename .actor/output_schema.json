@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "WordPress.org Plugin M&A Intelligence Output",
+  "properties": {
+    "plugins": {
+      "type": "string",
+      "title": "Scored WordPress.org Plugins",
+      "description": "Structured plugin metadata with M&A opportunity scores, staleness metrics, and developer domains.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

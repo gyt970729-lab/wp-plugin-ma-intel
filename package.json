@@ -1,0 +1,17 @@
+{
+  "name": "wp-plugin-ma-intel",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "WordPress.org Plugin M&A & Agency Intelligence API for Apify Store & MCP.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.4.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

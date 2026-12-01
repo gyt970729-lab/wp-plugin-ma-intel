@@ -1,0 +1,151 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "slug": {
+        "type": "string",
+        "title": "Plugin Slug",
+        "description": "Unique WordPress.org plugin slug.",
+        "example": "woocommerce-example"
+      },
+      "name": {
+        "type": "string",
+        "title": "Plugin Name",
+        "description": "Human-readable plugin name.",
+        "example": "WooCommerce Example"
+      },
+      "version": {
+        "type": "string",
+        "title": "Version",
+        "description": "Latest published plugin version.",
+        "example": "2.4.1"
+      },
+      "activeInstalls": {
+        "type": "integer",
+        "title": "Active Installs",
+        "description": "Reported active installations.",
+        "example": 50000
+      },
+      "ratingPercent": {
+        "type": "integer",
+        "title": "Rating (%)",
+        "description": "Average rating on a 0-100 scale.",
+        "example": 88
+      },
+      "numRatings": {
+        "type": "integer",
+        "title": "Total Ratings",
+        "description": "Total number of user ratings.",
+        "example": 142
+      },
+      "lastUpdated": {
+        "type": "string",
+        "title": "Last Updated",
+        "description": "Timestamp of last plugin update.",
+        "example": "2025-02-10 3:15pm GMT"
+      },
+      "daysSinceLastUpdate": {
+        "type": "integer",
+        "title": "Days Since Update",
+        "description": "Elapsed days since the last update.",
+        "example": 659
+      },
+      "supportThreads": {
+        "type": "integer",
+        "title": "Support Threads",
+        "description": "Support threads opened in the last 2 months.",
+        "example": 24
+      },
+      "supportThreadsResolved": {
+        "type": "integer",
+        "title": "Support Resolved",
+        "description": "Support threads resolved in the last 2 months.",
+        "example": 3
+      },
+      "supportResolutionRate": {
+        "type": "number",
+        "title": "Support Resolution Rate",
+        "description": "Fraction of support threads resolved (0.0 to 1.0).",
+        "example": 0.125
+      },
+      "maScore": {
+        "type": "integer",
+        "title": "M&A Score (0-100)",
+        "description": "Heuristic acquisition opportunity score combining install base, staleness, and support backlog.",
+        "example": 84
+      },
+      "maSignals": {
+        "type": "array",
+        "title": "M&A Signals",
+        "description": "Derived acquisition/outreach tags.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "authorName": {
+        "type": "string",
+        "title": "Author",
+        "description": "Cleaned plugin author display name.",
+        "example": "Acme WP Studio"
+      },
+      "homepage": {
+        "type": "string",
+        "title": "Homepage URL",
+        "description": "Developer or plugin homepage URL.",
+        "example": "https://acmewp.example.com"
+      },
+      "developerDomain": {
+        "type": "string",
+        "title": "Developer Domain",
+        "description": "Extracted hostname from homepage for outreach enrichment.",
+        "example": "acmewp.example.com"
+      },
+      "pluginUrl": {
+        "type": "string",
+        "title": "WordPress.org URL",
+        "description": "Canonical WordPress.org plugin directory URL.",
+        "example": "https://wordpress.org/plugins/woocommerce-example/"
+      },
+      "isNew": {
+        "type": "boolean",
+        "title": "New Since Last Run",
+        "description": "True if unseen in delta store.",
+        "example": true
+      }
+    },
+    "required": [
+      "slug",
+      "name",
+      "activeInstalls",
+      "maScore",
+      "maSignals",
+      "pluginUrl"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Plugin M&A Leads Overview",
+      "transformation": {
+        "fields": [
+          "name",
+          "activeInstalls",
+          "daysSinceLastUpdate",
+          "maScore",
+          "maSignals",
+          "supportResolutionRate",
+          "developerDomain",
+          "pluginUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "pluginUrl": {
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}
